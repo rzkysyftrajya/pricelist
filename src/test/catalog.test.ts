@@ -87,7 +87,7 @@ describe("formatRupiah", () => {
     );
   });
 
-  it("uses available photos for matching armada and leaves new bus photos unset", () => {
+  it("uses available photos for matching armada", () => {
     expect(
       vehicles.every((vehicle) => vehicle.image === null || vehicle.image.startsWith("/armada/")),
     ).toBe(true);
@@ -95,7 +95,15 @@ describe("formatRupiah", () => {
     expect(vehicles.find((vehicle) => vehicle.id === "hiace-premio-lux-7-8-seat")?.image).toBe(
       "/armada/hiace-premio-luxury.png",
     );
-    expect(vehicles.find((vehicle) => vehicle.id === "big-bus")?.image).toBeNull();
+    expect(vehicles.find((vehicle) => vehicle.id === "xpander")?.image).toBe(
+      "/armada/mitsubishi-xpander.png",
+    );
+    expect(vehicles.find((vehicle) => vehicle.id === "big-bus")?.image).toBe(
+      "/armada/big-bus-pariwisata.png",
+    );
+    expect(vehicles.find((vehicle) => vehicle.id === "medium-bus")?.image).toBe(
+      "/armada/medium-bus.png",
+    );
   });
 
   it("creates an A4 PDF using the selected city's current price data", () => {

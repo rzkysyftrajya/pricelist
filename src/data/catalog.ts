@@ -288,7 +288,13 @@ export const vehicles: Vehicle[] = [
     image: "/armada/zenix-g.png",
     description: "",
   },
-  { id: "xpander", name: "Mitsubishi Xpander", category: "MPV", image: null, description: "" },
+  {
+    id: "xpander",
+    name: "Mitsubishi Xpander",
+    category: "MPV",
+    image: "/armada/mitsubishi-xpander.png",
+    description: "",
+  },
   {
     id: "alphard-gen3",
     name: "Alphard Gen 3",
@@ -338,8 +344,20 @@ export const vehicles: Vehicle[] = [
     image: "/armada/hiace-commuter.png",
     description: "",
   },
-  { id: "big-bus", name: "Big Bus", category: "Bus", image: null, description: "" },
-  { id: "medium-bus", name: "Medium Bus", category: "Bus", image: null, description: "" },
+  {
+    id: "big-bus",
+    name: "Big Bus",
+    category: "Bus",
+    image: "/armada/big-bus-pariwisata.png",
+    description: "",
+  },
+  {
+    id: "medium-bus",
+    name: "Medium Bus",
+    category: "Bus",
+    image: "/armada/medium-bus.png",
+    description: "",
+  },
 ];
 
 const pricesForCity = (
