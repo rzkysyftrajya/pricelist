@@ -5,16 +5,25 @@ export function VehicleCard({ vehicle }: { vehicle: PricedVehicle }) {
   return (
     <article className="group overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-elegant">
       <div className="vehicle-placeholder-surface relative aspect-[4/3] overflow-hidden">
-        {vehicle.image
-          ? <img src={vehicle.image} alt={vehicle.name} loading="lazy" className="size-full object-cover" />
-          : <div className="relative grid size-full place-items-center text-muted-foreground">
-              <div className="flex flex-col items-center gap-3">
-                <span className="grid size-20 place-items-center rounded-full border border-border/80 bg-card/80 text-primary shadow-sm transition-transform duration-300 group-hover:scale-105">
-                  <CarFront className="size-9" strokeWidth={1.25} aria-hidden="true" />
-                </span>
-                <span className="rounded-full border border-border/70 bg-card/80 px-3 py-1 text-[10px] font-semibold tracking-[0.16em]">FOTO ARMADA MENYUSUL</span>
-              </div>
-            </div>}
+        {vehicle.image ? (
+          <img
+            src={vehicle.image}
+            alt={vehicle.name}
+            loading="lazy"
+            className="size-full object-contain p-2"
+          />
+        ) : (
+          <div className="relative grid size-full place-items-center text-muted-foreground">
+            <div className="flex flex-col items-center gap-3">
+              <span className="grid size-20 place-items-center rounded-full border border-border/80 bg-card/80 text-primary shadow-sm transition-transform duration-300 group-hover:scale-105">
+                <CarFront className="size-9" strokeWidth={1.25} aria-hidden="true" />
+              </span>
+              <span className="rounded-full border border-border/70 bg-card/80 px-3 py-1 text-[10px] font-semibold tracking-[0.16em]">
+                FOTO ARMADA MENYUSUL
+              </span>
+            </div>
+          </div>
+        )}
       </div>
       <div className="p-5 sm:p-6">
         <p className="inline-flex rounded-full bg-secondary px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-accent-gold-foreground">{vehicle.category}</p>

@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { activeCities, formatRupiah, vehiclesForCity } from "@/lib/catalog";
+import { cityPrices, rentalTerms, vehicles } from "@/data/catalog";
+import { createPriceListPdf } from "@/lib/price-list-pdf";
 
 describe("formatRupiah", () => {
   it("shows missing prices as unavailable, never zero", () => {
@@ -8,13 +10,108 @@ describe("formatRupiah", () => {
   it("formats Rupiah", () => {
     expect(formatRupiah(450000).replace(/\s/g, " ")).toMatch(/Rp.?450\.000/);
   });
-  it("keeps city, vehicle, and Full Day price clearly marked as placeholders", () => {
-    const [city] = activeCities();
-    expect(city?.name).toBe("Nama kota");
+  it("loads the Full Day prices for all 21 cities", () => {
+    expect(activeCities().map((city) => city.id)).toEqual([
+      "bali",
+      "bandung",
+      "batam",
+      "jakarta",
+      "jogja",
+      "semarang",
+      "solo",
+      "banda-aceh",
+      "medan",
+      "padang",
+      "pekanbaru",
+      "palembang",
+      "lampung",
+      "lombok",
+      "banjarmasin",
+      "makassar",
+      "balikpapan",
+      "bengkulu",
+      "pontianak",
+      "samarinda",
+      "banyuwangi",
+    ]);
+    expect(cityPrices).toHaveLength(246);
+    expect(
+      Object.fromEntries(activeCities().map((city) => [city.id, vehiclesForCity(city.id).length])),
+    ).toEqual({
+      bali: 12,
+      bandung: 12,
+      batam: 12,
+      jakarta: 12,
+      jogja: 12,
+      semarang: 12,
+      solo: 11,
+      "banda-aceh": 12,
+      medan: 13,
+      padang: 10,
+      pekanbaru: 12,
+      palembang: 13,
+      lampung: 10,
+      lombok: 12,
+      banjarmasin: 11,
+      makassar: 13,
+      balikpapan: 11,
+      bengkulu: 13,
+      pontianak: 10,
+      samarinda: 11,
+      banyuwangi: 12,
+    });
+  });
 
-    const [vehicle] = vehiclesForCity(city!.id);
-    expect(vehicle?.name).toBe("Nama armada");
-    expect(vehicle?.price).toBeNull();
-    expect(formatRupiah(vehicle!.price)).toBe("Harga belum tersedia");
+  it("uses the listed price for each city and only shows available vehicles", () => {
+    expect(vehiclesForCity("bali").find((vehicle) => vehicle.id === "avanza-fwd")?.price).toBe(
+      850_000,
+    );
+    expect(vehiclesForCity("banda-aceh").find((vehicle) => vehicle.id === "alphard")?.price).toBe(
+      4_500_000,
+    );
+    expect(vehiclesForCity("solo").find((vehicle) => vehicle.id === "new-alphard-hev")?.price).toBe(
+      3_900_000,
+    );
+    expect(vehiclesForCity("solo").some((vehicle) => vehicle.id === "innova-zenix-v")).toBe(false);
+    expect(vehiclesForCity("medan").find((vehicle) => vehicle.id === "alphard-gen3")?.price).toBe(
+      2_900_000,
+    );
+    expect(
+      vehiclesForCity("pekanbaru").find((vehicle) => vehicle.id === "alphard-gen4")?.price,
+    ).toBe(4_500_000);
+    expect(vehiclesForCity("palembang").find((vehicle) => vehicle.id === "big-bus")?.price).toBe(
+      3_700_000,
+    );
+    expect(vehiclesForCity("makassar").find((vehicle) => vehicle.id === "xpander")?.price).toBe(
+      850_000,
+    );
+  });
+
+  it("uses available photos for matching armada and leaves new bus photos unset", () => {
+    expect(
+      vehicles.every((vehicle) => vehicle.image === null || vehicle.image.startsWith("/armada/")),
+    ).toBe(true);
+    expect(vehicles.find((vehicle) => vehicle.id === "pajero")?.image).toBe("/armada/pajero.webp");
+    expect(vehicles.find((vehicle) => vehicle.id === "hiace-premio-lux-7-8-seat")?.image).toBe(
+      "/armada/hiace-premio-luxury.png",
+    );
+    expect(vehicles.find((vehicle) => vehicle.id === "big-bus")?.image).toBeNull();
+  });
+
+  it("creates an A4 PDF using the selected city's current price data", () => {
+    const pdf = createPriceListPdf("Medan", vehiclesForCity("medan"));
+
+    expect(pdf.internal.pageSize.getWidth()).toBeCloseTo(210);
+    expect(pdf.internal.pageSize.getHeight()).toBeCloseTo(297);
+    expect(pdf.getNumberOfPages()).toBe(2);
+    expect(pdf.output()).toContain("Medan");
+    expect(pdf.output()).toContain("2.900.000");
+    const pdfTextCommands = pdf.internal.pages.flat().join(" ").toUpperCase();
+    expect(pdfTextCommands).toContain("UNIT KENDARAAN");
+    expect(pdfTextCommands).toContain("TIKET MASUK WISATA");
+    expect(pdfTextCommands).toContain("KETENTUAN PEMESANAN DIKONFIRMASI KEPADA ADMIN");
+    expect(pdfTextCommands).toContain("0852-8130-5215");
+    expect(pdfTextCommands).toContain("EMAIL@EDELWEISSTOURTRAVEL.COM");
+    expect(activeCities().every((city) => city.terms === rentalTerms)).toBe(true);
   });
 });
