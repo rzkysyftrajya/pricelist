@@ -10,7 +10,7 @@ describe("formatRupiah", () => {
   it("formats Rupiah", () => {
     expect(formatRupiah(450000).replace(/\s/g, " ")).toMatch(/Rp.?450\.000/);
   });
-  it("loads the catalog prices for all 22 cities", () => {
+  it("loads the catalog prices for all 23 cities", () => {
     expect(activeCities().map((city) => city.id)).toEqual([
       "bali",
       "bandung",
@@ -20,6 +20,7 @@ describe("formatRupiah", () => {
       "semarang",
       "solo",
       "surabaya",
+      "malang",
       "banda-aceh",
       "medan",
       "padang",
@@ -35,7 +36,7 @@ describe("formatRupiah", () => {
       "samarinda",
       "banyuwangi",
     ]);
-    expect(cityPrices).toHaveLength(259);
+    expect(cityPrices).toHaveLength(270);
     expect(
       Object.fromEntries(activeCities().map((city) => [city.id, vehiclesForCity(city.id).length])),
     ).toEqual({
@@ -47,6 +48,7 @@ describe("formatRupiah", () => {
       semarang: 12,
       solo: 11,
       surabaya: 13,
+      malang: 11,
       "banda-aceh": 12,
       medan: 13,
       padang: 10,
@@ -68,6 +70,21 @@ describe("formatRupiah", () => {
     expect(vehiclesForCity("bali").find((vehicle) => vehicle.id === "avanza-fwd")?.price).toBe(
       850_000,
     );
+    expect(
+      Object.fromEntries(vehiclesForCity("malang").map(({ id, price }) => [id, price])),
+    ).toEqual({
+      "avanza-fwd": 850_000,
+      "innova-reborn": 1_050_000,
+      "innova-zenix-g": 1_300_000,
+      "innova-zenix-q": 1_850_000,
+      "fortuner-gr": 1_900_000,
+      pajero: 1_900_000,
+      "hiace-premio": 1_650_000,
+      "hiace-commuter": 1_500_000,
+      "hiace-luxury": 2_600_000,
+      "elf-long": 1_700_000,
+      "alphard-hybrid": 4_700_000,
+    });
     expect(vehiclesForCity("banda-aceh").find((vehicle) => vehicle.id === "alphard")?.price).toBe(
       4_500_000,
     );
