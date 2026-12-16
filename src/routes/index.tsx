@@ -67,7 +67,7 @@ function Index() {
           <div key={cityId} className="animate-in fade-in duration-300">
             <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-[11px] font-bold tracking-[0.22em] text-accent-gold-foreground">DAFTAR HARGA <span className="mx-1 text-border">/</span> FULL DAY</p>
+                <p className="text-[11px] font-bold tracking-[0.22em] text-accent-gold-foreground">DAFTAR HARGA ARMADA</p>
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-primary sm:text-4xl">Price List {cityName}</h2>
                 {city?.description && <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{city.description}</p>}
               </div>

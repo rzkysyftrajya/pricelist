@@ -30,7 +30,7 @@ export function VehicleCard({ vehicle }: { vehicle: PricedVehicle }) {
         <h3 className="mt-3 font-display text-2xl font-semibold tracking-tight text-primary">{vehicle.name}</h3>
         <div className="mt-5 border-t border-border/70 pt-4">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-[10px] font-bold tracking-[0.18em] text-muted-foreground">HARGA FULL DAY</p>
+            <p className="text-[10px] font-bold tracking-[0.18em] text-muted-foreground">HARGA</p>
             <CalendarDays className="size-4 shrink-0 text-accent-gold-foreground" aria-hidden="true" />
           </div>
           <p className={vehicle.price === null ? "mt-2 text-base font-semibold text-muted-foreground" : "mt-2 text-2xl font-bold text-primary"}>{formatRupiah(vehicle.price)}</p>

@@ -73,12 +73,6 @@ export function createPriceListPdf(
     pdf.setFontSize(10);
     pdf.text(cityName, pageMargin + 28, 34);
 
-    pdf.setFillColor(221, 153, 20);
-    pdf.roundedRect(right - 31, 10, 31, 9, 2, 2, "F");
-    pdf.setTextColor(14, 31, 57);
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(8);
-    pdf.text("FULL DAY", right - 15.5, 15.7, { align: "center" });
     pdf.setTextColor(215, 223, 233);
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(7);

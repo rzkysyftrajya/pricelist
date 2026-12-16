@@ -8,7 +8,7 @@ export function VehicleGrid({ vehicles, cityName }: { vehicles: PricedVehicle[];
       <div className="rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center shadow-sm">
         <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-secondary text-accent-gold-foreground"><ClipboardList className="size-8" strokeWidth={1.3} aria-hidden="true" /></span>
         <p className="mt-5 font-display text-2xl font-semibold text-primary">Data armada {cityName} belum tersedia</p>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">Daftar kendaraan dan harga Full Day akan ditampilkan setelah data final diterima.</p>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">Daftar kendaraan dan harga akan ditampilkan setelah data final diterima.</p>
       </div>
     );
   }

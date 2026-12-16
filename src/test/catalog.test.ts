@@ -10,7 +10,7 @@ describe("formatRupiah", () => {
   it("formats Rupiah", () => {
     expect(formatRupiah(450000).replace(/\s/g, " ")).toMatch(/Rp.?450\.000/);
   });
-  it("loads the Full Day prices for all 21 cities", () => {
+  it("loads the catalog prices for all 22 cities", () => {
     expect(activeCities().map((city) => city.id)).toEqual([
       "bali",
       "bandung",
@@ -19,6 +19,7 @@ describe("formatRupiah", () => {
       "jogja",
       "semarang",
       "solo",
+      "surabaya",
       "banda-aceh",
       "medan",
       "padang",
@@ -34,7 +35,7 @@ describe("formatRupiah", () => {
       "samarinda",
       "banyuwangi",
     ]);
-    expect(cityPrices).toHaveLength(246);
+    expect(cityPrices).toHaveLength(259);
     expect(
       Object.fromEntries(activeCities().map((city) => [city.id, vehiclesForCity(city.id).length])),
     ).toEqual({
@@ -45,6 +46,7 @@ describe("formatRupiah", () => {
       jogja: 12,
       semarang: 12,
       solo: 11,
+      surabaya: 13,
       "banda-aceh": 12,
       medan: 13,
       padang: 10,
@@ -85,6 +87,25 @@ describe("formatRupiah", () => {
     expect(vehiclesForCity("makassar").find((vehicle) => vehicle.id === "xpander")?.price).toBe(
       850_000,
     );
+    expect(
+      Object.fromEntries(
+        vehiclesForCity("surabaya").map(({ id, price }) => [id, price]),
+      ),
+    ).toEqual({
+      avanza: 800_000,
+      "innova-reborn": 1_050_000,
+      "innova-zenix-g": 1_300_000,
+      "innova-zenix-v": 1_500_000,
+      "innova-zenix-q": 1_650_000,
+      "hiace-premio": 1_750_000,
+      "hiace-commuter": 1_550_000,
+      "elf-long": 1_700_000,
+      "avanza-fwd": 800_000,
+      "fortuner-gr": 1_850_000,
+      pajero: 1_850_000,
+      "alphard-hybrid": 3_550_000,
+      "hiace-luxury": 3_000_000,
+    });
   });
 
   it("uses available photos for matching armada", () => {
@@ -120,6 +141,7 @@ describe("formatRupiah", () => {
     expect(pdfTextCommands).toContain("KETENTUAN PEMESANAN DIKONFIRMASI KEPADA ADMIN");
     expect(pdfTextCommands).toContain("0852-8130-5215");
     expect(pdfTextCommands).toContain("EMAIL@EDELWEISSTOURTRAVEL.COM");
+    expect(pdfTextCommands).not.toContain("FULL DAY");
     expect(activeCities().every((city) => city.terms === rentalTerms)).toBe(true);
   });
 });

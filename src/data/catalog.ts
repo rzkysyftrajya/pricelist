@@ -55,6 +55,14 @@ export const cities: City[] = [
   },
   { id: "solo", name: "Solo", slug: "solo", description: "", isActive: true, terms: rentalTerms },
   {
+    id: "surabaya",
+    name: "Surabaya",
+    slug: "surabaya",
+    description: "",
+    isActive: true,
+    terms: rentalTerms,
+  },
+  {
     id: "banda-aceh",
     name: "Banda Aceh",
     slug: "banda-aceh",
@@ -169,6 +177,13 @@ export const cities: City[] = [
 ];
 
 export const vehicles: Vehicle[] = [
+  {
+    id: "avanza",
+    name: "Avanza",
+    category: "MPV",
+    image: "/armada/avanza.png",
+    description: "",
+  },
   {
     id: "avanza-fwd",
     name: "Avanza FWD",
@@ -470,6 +485,21 @@ export const cityPrices: CityPrice[] = [
     ["new-alphard-hev", 3_900_000],
     ["hiace-premio-14-seat", 1_650_000],
     ["hiace-premio-lux-7-8-seat", 2_700_000],
+  ]),
+  ...pricesForCity("surabaya", [
+    ["avanza", 800_000],
+    ["innova-reborn", 1_050_000],
+    ["innova-zenix-g", 1_300_000],
+    ["innova-zenix-v", 1_500_000],
+    ["innova-zenix-q", 1_650_000],
+    ["hiace-premio", 1_750_000],
+    ["hiace-commuter", 1_550_000],
+    ["elf-long", 1_700_000],
+    ["avanza-fwd", 800_000],
+    ["fortuner-gr", 1_850_000],
+    ["pajero", 1_850_000],
+    ["alphard-hybrid", 3_550_000],
+    ["hiace-luxury", 3_000_000],
   ]),
   ...pricesForCity("banda-aceh", [
     ["avanza-fwd", 850_000],

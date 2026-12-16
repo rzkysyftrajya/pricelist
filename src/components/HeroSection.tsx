@@ -27,7 +27,7 @@ export function HeroSection({ cityName, vehicleCount, startingPrice }: Props) {
             <MapPin className="size-4" aria-hidden="true" /> KATALOG TRANSPORTASI
           </p>
           <h1 className="max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">PRICE LIST <span className="text-accent-gold">ARMADA</span></h1>
-          <p className="mt-6 max-w-xl text-base leading-7 text-foreground/75 sm:text-lg sm:leading-8">Pilih kota untuk melihat daftar armada dan harga rental Full Day yang tersedia.</p>
+          <p className="mt-6 max-w-xl text-base leading-7 text-foreground/75 sm:text-lg sm:leading-8">Pilih kota untuk melihat daftar armada dan harga yang tersedia.</p>
           <div className="mt-8 flex items-center gap-3 text-sm font-medium text-foreground/70">
             <span className="h-px w-10 bg-accent-gold" />
             PT. Vicky Rentcar Nusantara
@@ -42,7 +42,7 @@ export function HeroSection({ cityName, vehicleCount, startingPrice }: Props) {
                 <h2 className="mt-2 font-display text-2xl font-semibold leading-snug text-primary">Harga &amp; armada</h2>
               </div>
             </div>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">Tarif Full Day untuk kota yang dipilih.</p>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">Daftar harga armada untuk kota yang dipilih.</p>
             <div className="mt-6 divide-y divide-border/70 border-y border-border/70">
               {summary.map(({ label, value, Icon }) => (
                 <div key={label} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 py-4">

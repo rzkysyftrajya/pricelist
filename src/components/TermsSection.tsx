@@ -18,7 +18,7 @@ export function TermsSection({ terms, cityName }: { terms: Terms | null; cityNam
           Syarat &amp; Ketentuan <span className="text-muted-foreground">— {cityName}</span>
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
-          Syarat &amp; ketentuan berlaku untuk layanan rental Full Day.
+          Syarat &amp; ketentuan berlaku untuk layanan rental kendaraan.
         </p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {groups.map(({ key, title, Icon }) => {
