@@ -156,9 +156,10 @@ describe("formatRupiah", () => {
     expect(pdfTextCommands).toContain("UNIT KENDARAAN");
     expect(pdfTextCommands).toContain("TIKET MASUK WISATA");
     expect(pdfTextCommands).toContain("KETENTUAN PEMESANAN DIKONFIRMASI KEPADA ADMIN");
-    expect(pdfTextCommands).toContain("0852-8130-5215");
-    expect(pdfTextCommands).toContain("EMAIL@EDELWEISSTOURTRAVEL.COM");
-    expect(pdfTextCommands).not.toContain("FULL DAY");
+    expect(pdfTextCommands).toContain("0823-6338-9893");
+    expect(pdfTextCommands).toContain("VICKEYCKY@GMAIL.COM");
+    expect(pdfTextCommands).not.toContain("EDELWEISS");
+    expect(pdfTextCommands).toContain("FULL DAY");
     expect(activeCities().every((city) => city.terms === rentalTerms)).toBe(true);
   });
 });

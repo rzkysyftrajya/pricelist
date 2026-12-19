@@ -1,62 +1,151 @@
-import { Banknote, CarFront, MapPin, Route } from "lucide-react";
-import { formatRupiah } from "@/lib/catalog";
+import { ArrowDown, MapPin, MoveRight } from "lucide-react";
+import SplitText from "@/components/SplitText";
+import Magnet from "@/components/Magnet";
+import ClickSpark from "@/components/ClickSpark";
+import ProfileCard from "@/components/ProfileCard";
 
-interface Props {
-  cityName: string;
-  vehicleCount: number;
-  startingPrice: number | null;
-}
-
-export function HeroSection({ cityName, vehicleCount, startingPrice }: Props) {
-  const summary = [
-    { label: "Kota tujuan", value: cityName || "Pilih kota", Icon: MapPin },
-    {
-      label: "Armada tersedia",
-      value: vehicleCount ? `${vehicleCount} tipe kendaraan` : "Belum tersedia",
-      Icon: CarFront,
-    },
-    { label: "Harga mulai dari", value: formatRupiah(startingPrice), Icon: Banknote },
-  ];
-
+export function HeroSection() {
   return (
-    <section id="top" className="hero-surface relative overflow-hidden text-foreground">
-      <Route aria-hidden className="pointer-events-none absolute -right-12 -top-20 size-[28rem] rotate-12 text-accent-gold/10" strokeWidth={0.65} />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:py-20 lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.78fr)] lg:gap-16">
-        <div className="relative">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent-gold/25 bg-foreground/5 px-4 py-2 text-[11px] font-semibold tracking-[0.24em] text-accent-gold">
-            <MapPin className="size-4" aria-hidden="true" /> KATALOG TRANSPORTASI
+    <section
+      id="top"
+      className="hero-surface brand-pattern-surface relative isolate overflow-hidden text-foreground"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-36 -top-32 size-[34rem] rounded-full border border-foreground/10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 -top-8 size-[24rem] rounded-full border border-accent-gold/15"
+      />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-5 pb-16 pt-14 sm:pb-20 sm:pt-20 lg:min-h-[590px] lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+        <div className="hero-copy relative z-10">
+          <p className="inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-foreground/5 px-4 py-2 text-[10px] font-semibold tracking-[0.2em] text-accent-gold sm:text-xs">
+            <MapPin className="size-3.5" aria-hidden="true" />
+            COMPANY PROFILE · RENTAL &amp; TRANSPORT
           </p>
-          <h1 className="max-w-3xl font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">PRICE LIST <span className="text-accent-gold">ARMADA</span></h1>
-          <p className="mt-6 max-w-xl text-base leading-7 text-foreground/75 sm:text-lg sm:leading-8">Pilih kota untuk melihat daftar armada dan harga yang tersedia.</p>
-          <div className="mt-8 flex items-center gap-3 text-sm font-medium text-foreground/70">
-            <span className="h-px w-10 bg-accent-gold" />
-            PT. Vicky Rentcar Nusantara
+          <h1
+            className="cinematic-heading mt-7 max-w-2xl"
+            aria-label="Vicky Rentcar Nusantara"
+          >
+            <SplitText
+              text="PT.VICKY"
+              tag="span"
+              splitType="chars"
+              effect="skew"
+              trigger="load"
+              delay={35}
+              duration={1}
+              staggerFrom="edges"
+              mask
+              textAlign="left"
+              hoverEffect="lift"
+              className="cinematic-heading-primary"
+              color="oklch(0.955 0.01 86)"
+              accentColor="oklch(0.82 0.14 82)"
+            />
+            <SplitText
+              text="RENTCAR NUSANTARA"
+              tag="span"
+              splitType="chars"
+              effect="blur"
+              trigger="load"
+              delay={28}
+              duration={1.15}
+              staggerFrom="center"
+              mask
+              textAlign="left"
+              hoverEffect="lift"
+              className="cinematic-heading-accent"
+              color="oklch(0.82 0.14 82)"
+            />
+          </h1>
+          <p className="mt-6 max-w-xl text-sm leading-7 text-foreground/70 sm:text-base sm:leading-8">
+            Mengenal lebih dekat VICKY RENTCAR NUSANTARA—layanan rental
+            kendaraan dengan pilihan armada dan informasi harga berdasarkan kota
+            tujuan.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <ClickSpark
+              sparkColor={["#D6A94B", "#FFF4D6"]}
+              sparkCount={7}
+              sparkSize={8}
+              sparkRadius={30}
+              sparkWidth={2}
+              duration={420}
+              shape="star"
+              glow={0.35}
+              className="hero-cta-spark"
+              style={{
+                display: "inline-block",
+                width: "fit-content",
+                height: "auto",
+              }}
+            >
+              <Magnet
+                wrapperClassName="w-fit"
+                padding={56}
+                magnetStrength={4}
+                maxOffset={10}
+                tilt={3}
+                scale={1.035}
+              >
+                <a
+                  href="#tentang"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-accent-gold px-5 text-sm font-semibold text-primary transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-night"
+                >
+                  Kenali perusahaan
+                  <MoveRight className="size-4" aria-hidden="true" />
+                </a>
+              </Magnet>
+            </ClickSpark>
+            <Magnet
+              wrapperClassName="w-fit"
+              padding={56}
+              magnetStrength={5}
+              maxOffset={7}
+              tilt={1}
+              scale={1.02}
+            >
+              <a
+                href="#harga"
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-foreground/20 px-5 text-sm font-semibold text-foreground/85 transition-colors hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Lihat price list
+                <ArrowDown className="size-4" aria-hidden="true" />
+              </a>
+            </Magnet>
+          </div>
+          <div className="mt-10 flex items-center gap-3 text-xs text-foreground/65 sm:text-sm">
+            <span className="h-px w-9 bg-accent-gold" />
+            PT. Vicky Rental Nusantara
           </div>
         </div>
 
-        <aside aria-label="Ringkasan harga dan armada" className="relative mx-auto w-full max-w-md rounded-[1.75rem] border border-foreground/15 bg-foreground/5 p-3 shadow-elegant backdrop-blur-sm">
-          <div className="rounded-[1.25rem] border border-foreground/10 bg-card/95 p-6 text-foreground sm:p-7">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-semibold tracking-[0.2em] text-accent-gold-foreground">RINGKASAN KATALOG</p>
-                <h2 className="mt-2 font-display text-2xl font-semibold leading-snug text-primary">Harga &amp; armada</h2>
-              </div>
-            </div>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">Daftar harga armada untuk kota yang dipilih.</p>
-            <div className="mt-6 divide-y divide-border/70 border-y border-border/70">
-              {summary.map(({ label, value, Icon }) => (
-                <div key={label} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 py-4">
-                  <span className="grid size-9 place-items-center rounded-xl bg-secondary text-primary"><Icon className="size-4" aria-hidden="true" /></span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium text-muted-foreground">{label}</p>
-                    <p className="mt-0.5 truncate text-sm font-semibold text-primary">{value}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <p className="mt-5 text-xs leading-5 text-muted-foreground">Harga dapat dikonfirmasi kembali kepada admin saat pemesanan.</p>
-          </div>
-        </aside>
+        <div className="hero-visual relative mx-auto w-full max-w-[500px] lg:ml-auto">
+          <ProfileCard
+            className="hero-profile-card"
+            avatarUrl="/owner-vicky-rentcar-nusantara.png"
+            iconUrl="/logoVRN.png"
+            name="Vicky"
+            title="Pendiri & Pemilik · PT. Vicky Rental Nusantara"
+            showUserInfo={false}
+            theme="dark"
+            radius={24}
+            holo={0.75}
+            glare={0.55}
+            tiltStrength={9}
+            parallax={8}
+            intro
+          />
+          <a
+            href="#tentang"
+            aria-label="Lanjut ke profil perusahaan"
+            className="absolute -bottom-5 right-7 grid size-11 place-items-center rounded-full bg-accent-gold text-primary shadow-lg transition-transform hover:translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-night"
+          >
+            <ArrowDown className="size-5" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

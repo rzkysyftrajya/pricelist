@@ -66,7 +66,7 @@ export function createPriceListPdf(
     pdf.setTextColor(255, 255, 255);
     pdf.setFont("helvetica", "bold");
     pdf.setFontSize(9);
-    pdf.text("PT. VICKY RENTCAR NUSANTARA", pageMargin + 28, 14);
+    pdf.text("VICKY RENTCAR NUSANTARA", pageMargin + 28, 14);
     pdf.setFontSize(17);
     pdf.text("PRICE LIST ARMADA", pageMargin + 28, 24);
     pdf.setFont("helvetica", "normal");
@@ -124,6 +124,11 @@ export function createPriceListPdf(
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(6);
     pdf.text(vehicle.category, x + 2, y + 37);
+
+    pdf.setTextColor(151, 111, 28);
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(5);
+    pdf.text("FULL DAY", x + 2, y + 41);
 
     pdf.setTextColor(14, 31, 57);
     pdf.setFont("helvetica", "bold");
@@ -185,9 +190,8 @@ export function createPriceListPdf(
     pdf.setTextColor(255, 255, 255);
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(8);
-    pdf.text("WhatsApp: 0852-8130-5215  |  0823-1776-4025", pageMargin + 5, termsY + 21);
-    pdf.text("email@edelweisstourtravel.com", pageMargin + 5, termsY + 29);
-    pdf.text("edelweisstour.official@gmail.com", pageMargin + 5, termsY + 37);
+    pdf.text("WhatsApp: 0823-6338-9893", pageMargin + 5, termsY + 21);
+    pdf.text("vickeycky@gmail.com", pageMargin + 5, termsY + 29);
   }
 
   const pageCount = pdf.getNumberOfPages();
@@ -196,7 +200,7 @@ export function createPriceListPdf(
     pdf.setTextColor(133, 145, 158);
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(7);
-    pdf.text("PT. Vicky Rentcar Nusantara", pageMargin, pageHeight - 8);
+    pdf.text("PT. Vicky Rental Nusantara", pageMargin, pageHeight - 8);
     pdf.text(`${page} / ${pageCount}`, right, pageHeight - 8, { align: "right" });
   }
 

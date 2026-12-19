@@ -81,11 +81,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PT. Vicky Rentcar Nusantara — Price List" },
-      { name: "description", content: "Katalog harga armada PT. Vicky Rentcar Nusantara." },
+      {
+        title: "Vicky Rentcar Nusantara — Company Profile & Price List",
+      },
+      {
+        name: "description",
+        content:
+          "Profil perusahaan, layanan, armada, dan daftar harga Full Day PT. Vicky Rental Nusantara.",
+      },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "PT. Vicky Rentcar Nusantara — Price List" },
-      { property: "og:description", content: "Katalog harga armada PT. Vicky Rentcar Nusantara." },
+      {
+        property: "og:title",
+        content: "Vicky Rentcar Nusantara — Company Profile & Price List",
+      },
+      {
+        property: "og:description",
+        content:
+          "Profil perusahaan, layanan, armada, dan daftar harga Full Day PT. Vicky Rental Nusantara.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
