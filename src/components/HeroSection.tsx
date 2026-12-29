@@ -61,9 +61,9 @@ export function HeroSection() {
             />
           </h1>
           <p className="mt-6 max-w-xl text-sm leading-7 text-foreground/70 sm:text-base sm:leading-8">
-            Mengenal lebih dekat VICKY RENTCAR NUSANTARA—layanan rental
-            kendaraan dengan pilihan armada dan informasi harga berdasarkan kota
-            tujuan.
+            PT. Vicky Rental Nusantara menghadirkan solusi rental kendaraan dan
+            transportasi darat untuk perjalanan keluarga, wisata, bisnis, hingga
+            kebutuhan perusahaan.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <ClickSpark
@@ -118,7 +118,7 @@ export function HeroSection() {
           </div>
           <div className="mt-10 flex items-center gap-3 text-xs text-foreground/65 sm:text-sm">
             <span className="h-px w-9 bg-accent-gold" />
-            PT. Vicky Rental Nusantara
+            Sejak 2020 · Berbasis di Medan · Melayani perjalanan antarkota
           </div>
         </div>
 

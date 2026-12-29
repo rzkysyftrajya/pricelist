@@ -16,34 +16,50 @@ interface FleetGroup {
   vehicles: PricedVehicle[];
 }
 
-export function CompanyProfileSection({
-  cityCount,
-  vehicleCount,
-}: {
-  cityCount: number;
-  vehicleCount: number;
-}) {
+export function CompanyProfileSection({ cityCount }: { cityCount: number }) {
   return (
     <section id="tentang" className="scroll-mt-24 bg-background py-20 sm:py-28">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <div>
-          <p className="section-eyebrow">TENTANG KAMI</p>
+          <p className="section-eyebrow">PROFIL PERUSAHAAN</p>
           <h2 className="mt-4 max-w-md font-display text-3xl font-semibold leading-tight tracking-tight text-primary sm:text-5xl">
-            Perjalanan tepercaya dimulai dari armada yang terawat.
+            Mitra perjalanan yang tumbuh bersama Indonesia.
           </h2>
-          <p className="mt-6 max-w-md border-l-2 border-accent-gold pl-4 font-display text-base italic leading-7 text-muted-foreground sm:text-lg">
-            Menjadi perusahaan rental mobil terdepan yang dikenal karena
-            integritas, inovasi layanan, dan kontribusi positif bagi pariwisata
-            berkelanjutan.
+          <p className="mt-7 text-[10px] font-bold tracking-[0.2em] text-accent-gold-foreground">
+            VISI KAMI
+          </p>
+          <p className="mt-3 max-w-md border-l-2 border-accent-gold pl-4 font-display text-base italic leading-7 text-muted-foreground sm:text-lg">
+            “Menjadi perusahaan rental mobil terdepan di Indonesia yang dikenal
+            karena integritas, inovasi layanan, dan kontribusi positif bagi
+            pariwisata berkelanjutan.”
           </p>
         </div>
         <div className="lg:pt-2">
           <p className="text-base leading-8 text-foreground/75 sm:text-lg">
             Berdiri pada 2020 di Sumatera Utara, PT. Vicky Rental Nusantara
-            dengan brand VICKY RENTCAR NUSANTARA melayani kebutuhan rental
-            mobil dan transportasi darat untuk perjalanan pribadi, keluarga,
-            wisata, hingga perusahaan.
+            dengan brand VICKY RENTCAR NUSANTARA melayani kebutuhan rental mobil
+            dan transportasi darat. Kami mengutamakan kendaraan yang terawat,
+            pelayanan profesional, dan informasi yang transparan untuk
+            perjalanan pribadi maupun kebutuhan perusahaan.
           </p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-border bg-card p-4">
+              <p className="text-[10px] font-bold tracking-[0.16em] text-muted-foreground">
+                BADAN USAHA
+              </p>
+              <p className="mt-2 font-display text-base font-semibold text-primary">
+                PT. Vicky Rental Nusantara
+              </p>
+            </div>
+            <div className="rounded-2xl border border-border bg-card p-4">
+              <p className="text-[10px] font-bold tracking-[0.16em] text-muted-foreground">
+                DOMISILI
+              </p>
+              <p className="mt-2 font-display text-base font-semibold text-primary">
+                Medan, Sumatera Utara
+              </p>
+            </div>
+          </div>
           <AnimatedContent
             className="mt-8 grid gap-3 sm:grid-cols-3"
             distance={24}
@@ -73,10 +89,10 @@ export function CompanyProfileSection({
                 aria-hidden="true"
               />
               <p className="mt-5 font-display text-xl font-semibold text-primary">
-                {vehicleCount} tipe
+                5 layanan
               </p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                Pilihan armada di kota ini
+                Untuk kebutuhan perjalanan
               </p>
             </div>
             <div className="rounded-2xl border border-border bg-card p-5 transition-transform duration-300 hover:-translate-y-1">
@@ -88,7 +104,7 @@ export function CompanyProfileSection({
                 {cityCount} kota
               </p>
               <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                Tujuan dalam daftar harga
+                Tujuan dalam daftar layanan
               </p>
             </div>
           </AnimatedContent>

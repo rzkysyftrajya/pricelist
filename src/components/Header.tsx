@@ -7,7 +7,7 @@ const navigation = [
   { href: "#layanan", label: "Layanan" },
   { href: "#armada", label: "Armada" },
   { href: "#harga", label: "Price List" },
-  { href: "#ketentuan", label: "Informasi" },
+  { href: "#kontak", label: "Kontak" },
 ];
 
 export function Header() {

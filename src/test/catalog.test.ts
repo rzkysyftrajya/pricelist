@@ -147,6 +147,8 @@ describe("formatRupiah", () => {
   it("creates an A4 PDF using the selected city's current price data", () => {
     const pdf = createPriceListPdf("Medan", vehiclesForCity("medan"));
 
+    expect(rentalTerms.include).toContain("Makan driver");
+    expect(rentalTerms.exclude).not.toContain("Makan driver");
     expect(pdf.internal.pageSize.getWidth()).toBeCloseTo(210);
     expect(pdf.internal.pageSize.getHeight()).toBeCloseTo(297);
     expect(pdf.getNumberOfPages()).toBe(2);

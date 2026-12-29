@@ -1,4 +1,4 @@
-import { Check, Info, X } from "lucide-react";
+import { Check, Info, Mail, MapPin, Phone, X } from "lucide-react";
 import AnimatedContent from "@/components/AnimatedContent";
 import type { Terms } from "@/types/catalog";
 
@@ -78,27 +78,65 @@ export function TermsSection({
           })}
         </AnimatedContent>
         <div className="mt-6 rounded-2xl border border-border/70 bg-card p-6 shadow-sm">
-          <h3 id="kontak" className="scroll-mt-24 font-semibold text-primary">
-            Informasi Pemesanan &amp; Kontak
-          </h3>
-          <p className="mt-3 text-sm text-muted-foreground">
-            Hubungi admin untuk mengonfirmasi durasi, fasilitas, area
-            penggunaan, dan ketentuan pemesanan.
-          </p>
-          <div className="mt-4 flex flex-col gap-2 text-sm sm:flex-row sm:gap-6">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p className="section-eyebrow">VICKY RENTCAR NUSANTARA</p>
+              <h3
+                id="kontak"
+                className="mt-2 scroll-mt-24 font-display text-xl font-semibold text-primary"
+              >
+                Mari rencanakan perjalanan Anda
+              </h3>
+            </div>
             <a
               href="https://wa.me/6282363389893"
-              className="font-medium text-primary underline-offset-4 hover:underline"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 w-fit shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
-              WhatsApp: 0823-6338-9893
+              <Phone className="size-4" aria-hidden="true" />
+              Hubungi via WhatsApp
             </a>
           </div>
-          <div className="mt-3 flex flex-col gap-2 text-sm">
+          <p className="mt-3 text-sm text-muted-foreground">
+            Tim kami siap membantu kebutuhan transportasi Anda. Konfirmasi
+            durasi, fasilitas, area penggunaan, dan ketentuan pemesanan sebelum
+            perjalanan.
+          </p>
+          <div className="mt-5 grid gap-3 text-sm sm:grid-cols-3">
+            <a
+              href="https://wa.me/6282363389893"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-start gap-2 text-muted-foreground transition-colors hover:text-primary"
+            >
+              <Phone
+                className="mt-0.5 size-4 shrink-0 text-accent-gold-foreground"
+                aria-hidden="true"
+              />
+              0823-6338-9893
+            </a>
             <a
               href="mailto:vickeycky@gmail.com"
-              className="text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
+              className="inline-flex items-start gap-2 text-muted-foreground transition-colors hover:text-primary"
             >
+              <Mail
+                className="mt-0.5 size-4 shrink-0 text-accent-gold-foreground"
+                aria-hidden="true"
+              />
               vickeycky@gmail.com
+            </a>
+            <a
+              href="https://maps.google.com/?q=Jl.+Sempurna+Gg.+Mawar+No.12+Sambirejo+Timur+Deli+Serdang+Sumatera+Utara"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-start gap-2 text-muted-foreground transition-colors hover:text-primary"
+            >
+              <MapPin
+                className="mt-0.5 size-4 shrink-0 text-accent-gold-foreground"
+                aria-hidden="true"
+              />
+              Deli Serdang, Sumatera Utara
             </a>
           </div>
         </div>

@@ -1,8 +1,8 @@
 import type { City, CityPrice, Vehicle } from "@/types/catalog";
 
 export const rentalTerms = {
-  include: ["Unit kendaraan", "Driver", "BBM"],
-  exclude: ["Tol", "Parkir", "Tiket masuk wisata", "Makan driver"],
+  include: ["Unit kendaraan", "Driver", "BBM", "Makan driver"],
+  exclude: ["Tol", "Parkir", "Tiket masuk wisata"],
   rules: [
     "Durasi dikonfirmasi kepada admin.",
     "Fasilitas dikonfirmasi kepada admin.",

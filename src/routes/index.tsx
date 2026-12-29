@@ -75,10 +75,7 @@ function Index() {
       <main>
         <HeroSection />
         <ScrollReveal>
-          <CompanyProfileSection
-            cityCount={cities.length}
-            vehicleCount={list.length}
-          />
+          <CompanyProfileSection cityCount={cities.length} />
         </ScrollReveal>
         <ScrollReveal>
           <ServiceShowcase />
